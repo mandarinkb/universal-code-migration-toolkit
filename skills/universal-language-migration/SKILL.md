@@ -36,7 +36,7 @@ For the constructs relevant to this system, compare source and target behavior:
 
 Do not mechanically map syntax. Explain semantic mismatches and how each is handled and tested.
 
-Build the mapping from the stack's hazard catalogue in `../legacy-migrate/references/legacy-web/`, not from general knowledge alone. Every hazard that the feature uses becomes a row: the source behavior (with evidence), the target equivalent, the gap, how it is closed, and the baseline case that proves it. Watch for target-side traps too, such as PCRE vs RE2 regex, float vs decimal money, default rounding modes, and JSON encoding defaults.
+Build the mapping from the stack's hazard catalogue in `../legacy-migrate/references/legacy-web/`, not from general knowledge alone. Every hazard that the feature uses becomes a row: the source behavior (with evidence), the target equivalent, the gap, how it is closed, and the baseline case that proves it. When the source logic is a stored procedure, use the dialect file in `../legacy-migrate/references/database/` the same way, especially for transaction and error semantics. Watch for target-side traps too, such as PCRE vs RE2 regex, float vs decimal money, default rounding modes, and JSON encoding defaults.
 
 ## Target implementation
 - Follow idiomatic conventions for the target language and framework.

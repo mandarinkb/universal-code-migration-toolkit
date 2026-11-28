@@ -21,6 +21,7 @@ Describe what the system does, independent of how the source language happens to
    - Error conditions, retries, idempotency, and ordering
 4. Inspect edge semantics from the source language/runtime that can affect results.
    For legacy web stacks, go through the matching hazard file in `../legacy-migrate/references/legacy-web/` (loose comparison, `"0"` falsy, banker's rounding, NULL-as-0, lenient date parsing, byte-length strings, Thai encoding/Buddhist years) and pin down the actual behavior for each one the feature touches.
+   For logic inside stored procedures and triggers, follow `../legacy-migrate/references/database/db-logic-migration.md` §5. Error paths, which writes survive an error, and the result-set contract are rules too.
 5. Separate intended policy from observed implementation quirks.
 6. Attach evidence to each rule and identify unresolved questions.
 

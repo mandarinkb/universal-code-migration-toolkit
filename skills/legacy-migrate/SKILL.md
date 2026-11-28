@@ -1,6 +1,6 @@
 ---
 name: legacy-migrate
-description: Entry point for converting, porting, rewriting or modernizing legacy code into another programming language while preserving behavior — e.g. PHP 5 → Go, Classic ASP → C#, JSP/Struts → Spring Boot or Kotlin, Perl CGI → Python, or any other pair the user names. Drives a phased, resumable workflow (analyze → extract rules → capture baseline → design → plan → implement → verify parity → release) and tracks progress in migration/STATUS.md. Use this whenever the user wants to migrate, convert, translate, port or rewrite an existing system or feature into a different language or framework (including Thai requests such as "แปลงโค้ด", "ย้ายระบบเก่า", "เขียนใหม่เป็นภาษา…"), asks to continue an ongoing migration, or asks "what's the next migration step" — even if they only say "convert this file to Go".
+description: Entry point for converting, porting, rewriting or modernizing legacy code into another programming language while preserving behavior — including business logic in stored procedures and triggers (T-SQL, PL/SQL, MySQL, PL/pgSQL) — e.g. PHP 5 → Go, Classic ASP → C#, JSP/Struts → Spring Boot or Kotlin, Perl CGI → Python, or any other pair the user names. Drives a phased, resumable workflow (analyze → extract rules → capture baseline → design → plan → implement → verify parity → release) and tracks progress in migration/STATUS.md. Use this whenever the user wants to migrate, convert, translate, port or rewrite an existing system or feature into a different language or framework (including Thai requests such as "แปลงโค้ด", "ย้ายระบบเก่า", "เขียนใหม่เป็นภาษา…"), asks to continue an ongoing migration, or asks "what's the next migration step" — even if they only say "convert this file to Go".
 ---
 
 # Legacy Migrate
@@ -73,6 +73,10 @@ Once phase 01 or 02 has identified the source stack, read the matching file in `
 - `thai-locale.md` — **read this for any system that stores or shows Thai text**, whatever the stack. Covers TIS-620 / windows-874 / latin1-stored Thai (silent data corruption), Buddhist-era years, Thai sorting and length rules.
 - `web-cutover.md` — URL, form, cookie and session compatibility while old and new run side by side (phases 06 and 10)
 
+### Logic in the database
+
+If the system keeps behavior in stored procedures, functions, triggers, packages or DB jobs (check during phase 02, even if nobody mentions it), read `references/database/db-logic-migration.md` plus the dialect file: `tsql.md` (SQL Server), `plsql.md` (Oracle), `mysql.md` (MySQL/MariaDB) or `plpgsql.md` (PostgreSQL). The default is moving that logic into the target application code. Triggers and hidden callers are what usually go wrong, so the inventory and the trigger decisions are not optional.
+
 For a stack with no file here, apply the same thinking yourself: list the language's coercion, null, numeric, string, date, error and request-lifecycle quirks, and cite evidence for each.
 
 Run `scripts/detect_encoding.py <source-path>` during phase 02 for any web or database-backed system; it finds non-UTF-8 source files, charset declarations and signs of double-encoded Thai.
@@ -100,7 +104,8 @@ Do not run several gated phases in one go just because the user said "do the mig
 ## Bundled resources
 
 - `references/phases/` — one file per phase: inputs, steps, deliverables, gate
-- `references/legacy-web/` — stack hazard catalogues and the Thai-encoding guide
+- `references/legacy-web/` — stack hazard catalogues and the Thai locale guide
+- `references/database/` — moving stored procedures/triggers into app code; T-SQL, PL/SQL, MySQL, PL/pgSQL hazards
 - `templates/` — STATUS, feature record, ADR
 - `schemas/` — `MIGRATION_CONFIG.example.yaml`, `TEST_CASES.schema.json`
 - `scripts/detect_encoding.py` — encoding/charset scanner (Python 3.8+, stdlib only)

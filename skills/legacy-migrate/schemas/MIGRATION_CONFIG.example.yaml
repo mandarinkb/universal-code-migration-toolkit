@@ -26,6 +26,15 @@ locale:
   buddhist_era_years: auto        # none / display-only / stored in DB
   sql_mode: auto                  # MySQL production sql_mode
 
+database_logic:
+  engine: auto                    # sqlserver / oracle / mysql / mariadb / postgresql
+  engine_version: auto
+  has_procedures: auto            # inventory from catalog in phase 02
+  has_triggers: auto
+  has_db_jobs: auto               # SQL Agent / DBMS_SCHEDULER / events / pg_cron
+  direction: move-to-app          # move-to-app (default) / keep / port-to-other-engine
+  other_callers: TBD              # systems besides the app that call procedures directly
+
 migration:
   strategy: incremental
   scope: feature

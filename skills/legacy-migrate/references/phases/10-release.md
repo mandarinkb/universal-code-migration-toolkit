@@ -12,6 +12,7 @@ Never deploy or change production routing yourself unless you are explicitly tol
 - Session and auth bridging, and cookie domain/path/name compatibility
 - Logging, metrics, alerts, health checks; runbooks; on-call owner
 - Duplicate side-effect prevention (emails, payments, files) if traffic is shadowed
+- DB logic: every remaining caller of each moved procedure, the trigger disable/re-enable steps, and the definer-rights grants the app user now needs (`references/database/db-logic-migration.md` §8)
 - Feature flags or routing rules, rollback triggers and rollback steps
 
 ## Strategy

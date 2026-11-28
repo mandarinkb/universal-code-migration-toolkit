@@ -13,10 +13,11 @@
    - Global/application state (`$GLOBALS`, `Application(...)`, servlet context, static fields)
    - SQL: where it is built, whether by string concatenation, and which tables each page touches
    - Output that is not HTML: CSV/Excel exports, PDFs, emails, files written to disk
-4. Go through each item in the hazard file and record which ones this codebase actually uses, with evidence. Skip the ones that don't apply and say so.
+4. **Database logic**: query the catalog for procedures, functions, triggers, packages, views and DB jobs, even if the app code looks like plain SQL. If any exist, follow `references/database/db-logic-migration.md` §2 and the dialect file, and produce `migration/analysis/DB_OBJECTS.md`.
+5. Go through each item in the hazard file and record which ones this codebase actually uses, with evidence. Skip the ones that don't apply and say so.
 
 ## Deliverables (`migration/analysis/`)
-`SYSTEM_OVERVIEW.md`, `SOURCE_ARCHITECTURE.md`, `LANGUAGE_RUNTIME_SEMANTICS.md` (with the hazard checklist), `FRAMEWORKS_AND_LIBRARIES.md`, `DATA_AND_INTEGRATIONS.md`, `TESTING_AND_OPERATIONS.md`, `TECHNICAL_RISKS.md`, `ENCODING_SCAN.md`.
+`SYSTEM_OVERVIEW.md`, `SOURCE_ARCHITECTURE.md`, `LANGUAGE_RUNTIME_SEMANTICS.md` (with the hazard checklist), `FRAMEWORKS_AND_LIBRARIES.md`, `DATA_AND_INTEGRATIONS.md`, `TESTING_AND_OPERATIONS.md`, `TECHNICAL_RISKS.md`, `ENCODING_SCAN.md`, and `DB_OBJECTS.md` when DB logic exists.
 
 ## Close
 No gate. Present the top risks and go to 03.

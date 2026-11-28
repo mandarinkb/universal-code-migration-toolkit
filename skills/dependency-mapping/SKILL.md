@@ -18,6 +18,7 @@ Identify coupling and propose bounded, incremental migration units.
 - Configuration, secrets references, feature flags
 - Framework lifecycle and global/singleton state
 - Build/deployment and operational dependencies
+- Database logic: endpoint → stored procedure → nested procedures → tables → triggers, plus DB jobs and external callers of the same procedures
 - Legacy web specifics: shared session keys, include files that set globals, tables written by several pages, cron or batch scripts touching the same data, and cookies read across pages
 
 ## For each edge record

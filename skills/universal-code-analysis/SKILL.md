@@ -19,7 +19,7 @@ Produce an evidence-backed model of an unfamiliar source system without changing
 8. Record risks, unknowns, and evidence.
 
 ## Legacy-stack depth
-Generic checklists miss the quirks that actually break ports. Once the stack is known, read its hazard catalogue in `../legacy-migrate/references/legacy-web/` (`php-legacy.md`, `classic-asp.md`, `jsp-struts.md`, `perl-cgi.md`) and record, item by item, which hazards this codebase uses, with evidence. If the system handles Thai text, also read `thai-locale.md` and run `../legacy-migrate/scripts/detect_encoding.py <source-root>`. For a stack without a catalogue, build the same kind of list yourself and cite evidence for each item.
+Generic checklists miss the quirks that actually break ports. Once the stack is known, read its hazard catalogue in `../legacy-migrate/references/legacy-web/` (`php-legacy.md`, `classic-asp.md`, `jsp-struts.md`, `perl-cgi.md`) and record, item by item, which hazards this codebase uses, with evidence. If the system handles Thai text, also read `thai-locale.md` and run `../legacy-migrate/scripts/detect_encoding.py <source-root>`. If the database holds procedures, functions, triggers or jobs, inventory them from the catalog as in `../legacy-migrate/references/database/db-logic-migration.md`, using the matching dialect file. For a stack without a catalogue, build the same kind of list yourself and cite evidence for each item.
 
 ## Evidence standard
 Every material finding should include:

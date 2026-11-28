@@ -10,6 +10,9 @@ Producing dumps (always ORDER BY the key, and dump the same columns on both side
   PostgreSQL: psql -c "\\copy (SELECT * FROM orders ORDER BY id) TO 'orders.csv' CSV HEADER"   (NULL is empty)
   SQLite:     sqlite3 -header -csv app.db "SELECT * FROM orders ORDER BY id" > orders.csv
 
+Result sets from stored procedures: use --key @row when row order is part of the contract
+(rows are matched by position), or real key columns when it is not.
+
 Usage:
   table_diff.py SRC TGT --key id [--key-for orders=order_id,line_no] [--ignore-col updated_at]
                 [--format tsv|csv] [--null-token NULL] [--src-encoding cp874] [--report OUT.md]
@@ -77,7 +80,8 @@ def diff_table(name, a_path, b_path, keys, ignore, args):
            "columns_only_in_target": [c for c in bh if c not in ah],
            "rows_source": len(arows), "rows_target": len(brows),
            "missing_in_target": [], "extra_in_target": [], "changed": [], "duplicate_keys": []}
-    missing_keys = [k for k in keys if k not in ah or k not in bh]
+    positional = keys == ["@row"]
+    missing_keys = [] if positional else [k for k in keys if k not in ah or k not in bh]
     if missing_keys:
         res["error"] = "key column(s) %s not present in both headers" % missing_keys
         return res
@@ -86,11 +90,11 @@ def diff_table(name, a_path, b_path, keys, ignore, args):
     def index(header, rows, side):
         pos = {c: i for i, c in enumerate(header)}
         out = {}
-        for r in rows:
+        for n, r in enumerate(rows, 1):
             if len(r) != len(header):
                 res.setdefault("malformed_rows", []).append({"side": side, "row": r[:6]})
                 continue
-            k = tuple(r[pos[c]] for c in keys)
+            k = (str(n),) if positional else tuple(r[pos[c]] for c in keys)
             if k in out:
                 res["duplicate_keys"].append({"side": side, "key": list(map(str, k))})
             out[k] = {c: r[pos[c]] for c in cols}
@@ -174,7 +178,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("source")
     ap.add_argument("target")
-    ap.add_argument("--key", default="id", help="default key column(s), comma-separated")
+    ap.add_argument("--key", default="id", help="default key column(s), comma-separated; '@row' compares by row "
+                    "position (for result sets whose order is part of the contract)")
     ap.add_argument("--key-for", action="append", default=[], help="TABLE=col1,col2 (repeatable)")
     ap.add_argument("--ignore-col", action="append", default=[],
                     help="column to ignore everywhere, or TABLE.col (repeatable). Document why in PARITY_REPORT.md")
