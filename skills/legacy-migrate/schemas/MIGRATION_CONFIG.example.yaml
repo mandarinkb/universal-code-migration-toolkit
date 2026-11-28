@@ -1,0 +1,37 @@
+# Copy to migration/MIGRATION_CONFIG.yaml in phase 01. "auto" = detect from evidence; "TBD" = must be answered.
+source:
+  language: auto            # e.g. PHP, Classic ASP (VBScript), Java/JSP, Perl
+  language_version: auto
+  framework: auto           # e.g. none (page-per-file), Struts 1.3, CodeIgniter 2
+  framework_version: auto
+  web_server: auto          # Apache 2.2 + mod_php, IIS 7.5, Tomcat 6
+  database: auto            # MySQL 5.6 (MyISAM/InnoDB), SQL Server 2008, Access .mdb
+  path: ./source
+
+target:
+  language: TBD             # always chosen by the user
+  language_version: TBD
+  framework: TBD
+  framework_version: auto
+  path: ./target
+
+locale:
+  source_file_encoding: auto      # utf-8 / tis-620 / windows-874 / mixed
+  page_charset: auto              # what browsers receive and submit forms in
+  db_connection_charset: auto     # SET NAMES / JDBC characterEncoding / ADO
+  db_storage_charset: auto        # per table/column if mixed; verify with HEX()
+  target_charset: TBD             # keep legacy bytes during coexistence, or convert (needs approval)
+  server_timezone: auto           # e.g. Asia/Bangkok
+  db_timezone: auto
+  buddhist_era_years: auto        # none / display-only / stored in DB
+  sql_mode: auto                  # MySQL production sql_mode
+
+migration:
+  strategy: incremental
+  scope: feature
+  track: full                     # full / lite
+  preserve_business_behavior: true
+  preserve_external_contracts: true   # URLs, form fields, cookies, DB schema, exports
+  redesign_architecture: true
+  source_read_only: true
+  require_human_approval: true

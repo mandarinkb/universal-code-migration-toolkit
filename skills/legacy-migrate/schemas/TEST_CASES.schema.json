@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Migration behavior test cases (summary index; executable HTTP cases live in cases.json)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "feature",
+      "description",
+      "input",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "feature": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "category": {
+        "type": "string"
+      },
+      "input": {},
+      "setup": {
+        "type": "object"
+      },
+      "expected_source_behavior": {
+        "description": "Observed source result. Only present when status is CONFIRMED (or ASSUMED, labelled as such)."
+      },
+      "expected_target_behavior": {},
+      "status": {
+        "enum": [
+          "CONFIRMED",
+          "UNVERIFIED",
+          "ASSUMED"
+        ],
+        "description": "CONFIRMED = observed by running the source; UNVERIFIED = could not run; ASSUMED = inferred from code, not observed"
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "notes": {
+        "type": "string"
+      },
+      "rule_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "environment": {
+        "type": "string",
+        "description": "where/how the source was run (versions, fixture id)"
+      },
+      "unverified_reason": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": true,
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "CONFIRMED"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "expected_source_behavior",
+            "evidence"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "UNVERIFIED"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "unverified_reason"
+          ]
+        }
+      }
+    ]
+  }
+}
