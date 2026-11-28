@@ -2,7 +2,7 @@
 
 Claude Code skills for incremental, behavior-preserving migration of legacy code to a modern language that **you choose**: PHP 5 → Go, Classic ASP → C#, JSP/Struts → Kotlin/Spring, Perl CGI → Python, and so on.
 
-The workflow is language-agnostic. On top of it, the toolkit ships deep hazard catalogues for **legacy web stacks** (PHP 4/5, Classic ASP, JSP/Struts, Perl CGI), a guide to **Thai text, encodings and Buddhist-era dates**, and scripts that capture and diff the old and new systems' actual behavior.
+The workflow is language-agnostic. On top of it, the toolkit ships deep hazard catalogues for **legacy web stacks** (PHP 4/5, Classic ASP, JSP/Struts, Perl CGI), guides for **moving business logic out of stored procedures and triggers** (SQL Server, Oracle, MySQL/MariaDB, PostgreSQL), a guide to **Thai text, encodings and Buddhist-era dates**, and scripts that capture and diff the old and new systems' actual behavior.
 
 ## Core principles
 
@@ -22,6 +22,7 @@ skills/
 │   ├── SKILL.md
 │   ├── references/phases/          00-initialize … 10-release (one file per phase, loaded on demand)
 │   ├── references/legacy-web/      php-legacy, classic-asp, jsp-struts, perl-cgi, thai-locale, web-cutover
+│   ├── references/database/        moving stored procs/triggers into app code: T-SQL, PL/SQL, MySQL, PL/pgSQL
 │   ├── templates/                  STATUS, FEATURE, ADR
 │   ├── schemas/                    MIGRATION_CONFIG.example.yaml, TEST_CASES.schema.json
 │   └── scripts/detect_encoding.py  finds TIS-620/cp874 files, charset declarations, Thai mojibake
@@ -35,6 +36,7 @@ skills/
 ├── target-architecture-design/
 └── universal-language-migration/
 agents/                             optional subagents: analyst, architect, developer, qa, reviewer
+tests/db-verification/              plan for checking the database claims against live engines
 ```
 
 The skills reference each other by relative path (`../behavior-parity-testing/...`), so **install all of them together, side by side**.

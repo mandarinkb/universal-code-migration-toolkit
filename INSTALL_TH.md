@@ -72,6 +72,8 @@ Skill `legacy-migrate` จะทำงานดังนี้:
 | `jsp-struts.md` | request encoding เป็น ISO-8859-1, BeanUtils ที่แปลงค่าผิดเป็น 0, `getInt` ที่คืน 0 เมื่อเป็น NULL, `BuddhistCalendar` |
 | `perl-cgi.md` | context, `"0.0"` เป็น true, `param()` ใน list context, DBI ที่ไม่ raise error |
 | `thai-locale.md` | **TIS-620 / windows-874 / ภาษาไทยที่เก็บใน latin1**, การเขียน DB ร่วมกันระหว่างระบบเก่าและใหม่, ความยาวตัวอักษร, การเรียงลำดับภาษาไทย, ปี พ.ศ. ที่อยู่ใน DATE column (เช่น 29 ก.พ.) |
+| `database/db-logic-migration.md` | วิธีย้าย logic จาก stored procedure และ trigger มาไว้ในโค้ด: inventory, call graph, การตัดสินใจเรื่อง trigger, baseline ระดับ DB, cutover |
+| `database/tsql.md`, `plsql.md`, `mysql.md`, `plpgsql.md` | กับดักของแต่ละ DB เช่น XACT_ABORT, Oracle มอง `''` เป็น NULL, `sql_mode` ที่ติดไปกับ routine, exception block ใน PostgreSQL ที่ rollback การเขียนในบล็อก |
 | `web-cutover.md` | URL, form field, cookie, การใช้ session ร่วมกันระหว่างระบบเก่าและใหม่, การ route ผ่าน reverse proxy |
 
 ## 4. Scripts
@@ -95,6 +97,8 @@ python3 .claude/skills/behavior-parity-testing/scripts/table_diff.py db/source d
 ```
 
 รูปแบบไฟล์ `cases.json` และ `normalize.json` อยู่ใน `behavior-parity-testing/references/http-golden-master.md`
+
+ข้อเท็จจริงเรื่อง DB ที่ติด tag `[V-…]` ยังไม่ได้ทดสอบกับ DB จริง แผนทดสอบอยู่ที่ `tests/db-verification/DB_VERIFICATION_PLAN.md` ให้เปิด Claude Code ที่ root ของ repo แล้วสั่งว่า "อ่าน tests/db-verification/DB_VERIFICATION_PLAN.md แล้วทำตาม"
 
 ## 5. ข้อควรระวัง
 
